@@ -1,3 +1,11 @@
+language:
+  strict-casts: true
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+
 linter:
   rules:
     - annotate_overrides
