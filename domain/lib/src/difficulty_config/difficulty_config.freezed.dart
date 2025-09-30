@@ -353,7 +353,7 @@ class _DifficultyConfig extends DifficultyConfig {
             (identical(other.maxNumberLength, maxNumberLength) ||
                 other.maxNumberLength == maxNumberLength) &&
             const DeepCollectionEquality()
-                .equals(other._allowedOperations, _allowedOperations) &&
+                .equals(other.allowedOperations, allowedOperations) &&
             (identical(other.allowNegativeNumbers, allowNegativeNumbers) ||
                 other.allowNegativeNumbers == allowNegativeNumbers) &&
             (identical(other.allowFractionalNumbers, allowFractionalNumbers) ||
@@ -367,7 +367,7 @@ class _DifficultyConfig extends DifficultyConfig {
   int get hashCode => Object.hash(
       runtimeType,
       maxNumberLength,
-      const DeepCollectionEquality().hash(_allowedOperations),
+      const DeepCollectionEquality().hash(allowedOperations),
       allowNegativeNumbers,
       allowFractionalNumbers,
       timerDuration);
@@ -419,7 +419,7 @@ class __$DifficultyConfigCopyWithImpl<$Res>
           : maxNumberLength // ignore: cast_nullable_to_non_nullable
               as int,
       allowedOperations: null == allowedOperations
-          ? _self._allowedOperations
+          ? _self.allowedOperations
           : allowedOperations // ignore: cast_nullable_to_non_nullable
               as Set<ArithmeticalOperation>,
       allowNegativeNumbers: null == allowNegativeNumbers

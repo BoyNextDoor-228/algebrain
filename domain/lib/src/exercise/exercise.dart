@@ -66,6 +66,7 @@ class Exercise {
     return numbers.every((number) => !number.isFractional);
   }
 
+  // TODO(BoyNextDoor-228): This may be useful, if there're more than 2 numbers.
   // /// Randomly fills [_operationsList] with [ArithmeticalOperation]s,
   // /// which are allowed to appear in current [Exercise].
   // void _initializeOperationsList() {
@@ -173,7 +174,8 @@ class Exercise {
 
   /// Returns a number, which is a result of counting [numbers], using
   /// [_operation].
-  num _count() => _countTwoNumbers(numbers.first, numbers.last, _operation);
+  num _count() => _countTwoNumbers(numbers.first, numbers.last, _operation)
+      .keepTwoFractionDigits();
 
   /// Determines, if passed [answer] is correct for current [Exercise].
   bool isAnswerCorrect(num answer) => answer == _count();
