@@ -3,20 +3,10 @@ import 'dart:convert';
 import 'package:algebrain_domain/domain.dart';
 import 'package:test/test.dart';
 
-const difficultyConfigJson = '''
-{
-  "maxNumberLength": 2,
-  "allowedOperations": ["÷", "+", "×", "-"],
-  "allowNegativeNumbers": true,
-  "allowFractionalNumbers": true,
-  "timerDuration": 60000000
-}
-''';
+import 'mock_data.dart';
 
 void main() {
   group('Difficulty config test', () {
-    late final DifficultyConfig difficultyConfig;
-
     const timerDuration = Duration(minutes: 1);
 
     const allowedOperations = {
@@ -26,24 +16,22 @@ void main() {
       ArithmeticalOperation.subtraction,
     };
 
-    setUp(() {
-      difficultyConfig = DifficultyConfig(
-        maxNumberLength: 2,
-        allowedOperations: allowedOperations,
-        allowNegativeNumbers: true,
-        allowFractionalNumbers: true,
-        timerDuration: timerDuration,
-      );
-    });
+    final difficultyConfig = DifficultyConfig(
+      maxNumberLength: 2,
+      allowedOperations: allowedOperations,
+      allowNegativeNumbers: true,
+      allowFractionalNumbers: true,
+      timerDuration: timerDuration,
+    );
 
     test("DifficultyConfig's toJson", () {
       final json = difficultyConfig.toJson();
-      expect(json, equals(jsonDecode(difficultyConfigJson)));
+      expect(json, equals(jsonDecode(mockDifficultyConfigJson)));
     });
 
     test("DifficultyConfig's fromJson", () {
       final parsedDifficultyConfig =
-          DifficultyConfig.fromJson(jsonDecode(difficultyConfigJson));
+          DifficultyConfig.fromJson(jsonDecode(mockDifficultyConfigJson));
       expect(difficultyConfig, equals(parsedDifficultyConfig));
     });
   });

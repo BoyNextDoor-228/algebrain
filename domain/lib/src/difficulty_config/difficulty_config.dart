@@ -22,10 +22,10 @@ abstract class DifficultyConfig with _$DifficultyConfig {
 
   /// Describes difficulty for a single [Exercise].
   ///
-  /// [maxNumbersAmount] describes maximum allowed amount of numbers in an
+  /// [maxNumberLength] describes maximum allowed amount of digits in an
   /// [Exercise].
   ///
-  /// [allowedOperations] is a set of arithmetical operations, which will can
+  /// [allowedOperations] is a set of arithmetical operations, which can
   /// be used in an [Exercise]
   ///
   /// [allowNegativeNumbers] describes, if an [Exercise] can include
@@ -49,6 +49,21 @@ abstract class DifficultyConfig with _$DifficultyConfig {
   final int maxNumberLength;
 
   /// Set of arithmetical operations, which will be used in an [Exercise].
+  ///
+  /// NOTICE!!!
+  /// Because of some unidentified problem in [Freezed] and\or [JsonSerializable],
+  /// this property gets generated wrong in freezed.dart file, so that this
+  /// model can't be used as it fails in runtime.
+  ///
+  /// The problem is generated piece of code, which represents '==' operator
+  /// override, has unnecessary underscore sign in this property, so it looks
+  /// like 'other._allowedOperations', but other properties are named just as they
+  /// should.
+  ///
+  /// By removing this underscore manually, the whole model works fine.
+  ///
+  /// May be the reason of this generation is trying to use [Set] of [Enum]s,
+  /// because [Set] of other types also generates just fine.
   @override
   final Set<ArithmeticalOperation> allowedOperations;
 
@@ -64,6 +79,17 @@ abstract class DifficultyConfig with _$DifficultyConfig {
   /// a specific time.
   @override
   final Duration? timerDuration;
+
+  /// Creates a [DifficultyConfig] with default values:
+  /// [maxNumberLength] is 2,
+  /// [allowedOperations] includes only [ArithmeticalOperation.addition],
+  /// [allowedOperations] and [allowFractionalNumbers] are [False].
+  factory DifficultyConfig.byDefault() => DifficultyConfig(
+        maxNumberLength: 2,
+        allowedOperations: {ArithmeticalOperation.addition},
+        allowNegativeNumbers: false,
+        allowFractionalNumbers: false,
+      );
 
   factory DifficultyConfig.fromJson(Map<String, Object?> json) =>
       _$DifficultyConfigFromJson(json);
